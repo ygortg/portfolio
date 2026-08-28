@@ -1,80 +1,623 @@
-:root{
-  --cor-primaria: #b9ffca;
-  --cor-secundaria: #79fd98;
-  --cor-tercearia: #38fb66;
+/* ==========================================================================
+   VARIÁVEIS & CONFIGURAÇÕES GLOBAIS
+   ========================================================================== */
+:root {
+  --bg-main: #0a0e17;
+  --bg-secondary: #111726;
+  --bg-card: rgba(19, 27, 44, 0.7);
+  --border-card: rgba(255, 255, 255, 0.08);
+
+  --accent-primary: #00f59b;
+  --accent-secondary: #00c978;
+  --accent-glow: rgba(0, 245, 155, 0.15);
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.dark-green{
-  background-color: #1B613B;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.greensection{
-  background-color: var(--cor-secundaria);
-}
-.white-title{
-  text-decoration: underline;
-  text-underline-position: below;
-  padding-bottom: 20px;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: white;
-}
-.white-text{
-  color: white !important;
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
 
-
-.secondary-section{
-  background-color: var(--cor-secundaria);
-}
-.green-title{
-  text-decoration: underline;
-  text-underline-position: below;
-  padding-bottom: 20px;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--cor-secundaria);
+@keyframes rotate-border {
+  to {
+    --border-angle: 360deg;
+  }
 }
 
+html {
+  scroll-behavior: smooth;
+}
 
-.foto-perfil{
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  max-width: 100%;
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  overflow-x: hidden;
+  position: relative;
+}
+
+.reveal-on-scroll{
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.7s ease-out cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-on-scroll.revealed{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   AMBIENT BACKGROUND GLOW
+   ========================================================================== */
+.ambient-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
   border-radius: 50%;
+  filter: blur(140px);
+  z-index: -1;
+  pointer-events: none;
 }
 
-.icons{
-  padding-left: 5px;
+.glow-top-left {
+  top: -150px;
+  left: -150px;
+  background: radial-gradient(circle, rgba(0, 245, 155, 0.12) 0%, rgba(0,0,0,0) 70%);
 }
 
-
-.jumbotron{
-  margin-bottom: 0px;
+.glow-bottom-right {
+  bottom: 10%;
+  right: -150px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(0,0,0,0) 70%);
 }
 
-p{
-  font-family:Lato, 'Helvetica Neue', Arial, Helvetica, sans-serif;
-  color: black;
+/* ==========================================================================
+   NAVBAR MODERNA (Glassmorphism)
+   ========================================================================== */
+.custom-navbar {
+  background: rgba(10, 14, 23, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-card);
+  padding: 16px 0;
+  transition: var(--transition);
 }
 
-img{
-  width: auto;
+.brand-logo {
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--text-main) !important;
+  letter-spacing: -0.5px;
+}
+
+.code-bracket {
+  color: var(--accent-primary);
+}
+
+.custom-navbar .nav-link {
+  color: var(--text-muted) !important;
+  font-weight: 500;
+  padding: 8px 16px !important;
+  transition: var(--transition);
+}
+
+.custom-navbar .nav-link:hover {
+  color: var(--accent-primary) !important;
+}
+
+.custom-toggler {
+  border: 1px solid var(--border-card);
+  color: var(--text-main);
+  padding: 6px 12px;
+}
+
+/* ==========================================================================
+   BOTÕES CUSTOMIZADOS
+   ========================================================================== */
+.btn-primary-custom {
+  background: var(--accent-primary);
+  color: #03140d !important;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 22px;
+  box-shadow: 0 4px 20px var(--accent-glow);
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-primary-custom:hover {
+  background: #2affae;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 245, 155, 0.35);
+}
+
+.btn-outline-custom {
+  background: transparent;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-weight: 600;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-outline-custom:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary) !important;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero-section {
+  padding-top: 100px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(0, 245, 155, 0.08);
+  border: 1px solid rgba(0, 245, 155, 0.25);
+  border-radius: 50px;
+  color: var(--accent-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(0, 245, 155, 0.7);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 245, 155, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(0, 245, 155, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 245, 155, 0); }
+}
+
+.hero-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #00f59b 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  max-width: 580px;
+}
+
+.avatar-container {
+  position: relative;
+  display: inline-block;
+}
+
+.avatar-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+  z-index: 0;
+}
+
+.avatar-img {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(0, 245, 155, 0.4);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+/* ==========================================================================
+   ESTRUTURA DE SEÇÕES & CABEÇALHOS
+   ========================================================================== */
+.section-spacing {
+  padding: 100px 0;
+}
+
+.alt-bg {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-card);
+  border-bottom: 1px solid var(--border-card);
+}
+
+.section-tag {
+  color: var(--accent-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.section-title {
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 50px;
+}
+
+/* ==========================================================================
+   PROJETOS (CARDS MODERNOS)
+   ========================================================================== */
+/* ==========================================================================
+   CARDS COM EFEITO SPOTLIGHT
+   ========================================================================== */
+.project-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Camada da Luz Dinâmica */
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+    rgba(0, 245, 155, 0.12),
+    transparent 40%
+  );
+  border-radius: inherit;
+  z-index: 1;
+  pointer-events: none; /* Garante que os botões continuem clicáveis */
+  transition: opacity 0.4s ease;
+  opacity: 0;
+}
+
+/* A luz só aparece quando o mouse está sobre o card */
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 245, 155, 0.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Garante que o conteúdo e as imagens fiquem acima da luz de fundo */
+.project-img-wrapper,
+.project-body {
+  position: relative;
+  z-index: 2;
+}
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 245, 155, 0.3);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.project-img-wrapper {
+  position: relative;
   height: 200px;
+  overflow: hidden;
+  background-color: #1a2234;
 }
 
-
-#sobre, #habilidades{
-  padding: 60px;
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
 }
 
-#contato{
-  padding: 20px;
+.project-card:hover .project-img {
+  transform: scale(1.06);
 }
 
-.footer-text{
-  margin: 0px;
-  padding-top: 20px;
-  padding-bottom: 20px;
+.project-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.project-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.project-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tech-tags span {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--accent-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 245, 155, 0.15);
+}
+
+.project-footer {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.btn-card-action {
+  flex: 1;
+  text-align: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.btn-card-action.primary {
+  background: var(--accent-primary);
+  color: #03140d;
+}
+
+.btn-card-action.primary:hover {
+  background: #2affae;
+}
+
+.btn-card-action.secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  border: 1px solid var(--border-card);
+}
+
+.btn-card-action.secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--accent-primary);
+}
+
+/* ==========================================================================
+   SOBRE MIM & STATS
+   ========================================================================== */
+.about-text {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  padding: 24px;
+  border-radius: 14px;
+  text-align: left;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  border-color: rgba(0, 245, 155, 0.25);
+  transform: translateY(-4px);
+}
+
+.stat-card.horizontal {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stat-icon {
+  font-size: 1.7rem;
+  color: var(--accent-primary);
+  margin-bottom: 12px;
+}
+
+.stat-card.horizontal .stat-icon {
+  margin-bottom: 0;
+}
+
+.stat-number {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   HABILIDADES (GRID MODERNO)
+   ========================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.skill-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: var(--transition);
+}
+
+.skill-pill i {
+  font-size: 1.5rem;
+}
+
+.skill-pill:hover {
+  border-color: var(--accent-primary);
+  background: rgba(0, 245, 155, 0.05);
+  transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   CONTATO & FOOTER
+   ========================================================================== */
+
+/* ==========================================================================
+   BORDA GIRATÓRIA LUMINOSA (Técnica do Pseudo-elemento)
+   ========================================================================== */
+
+/* 1. O card que segura a borda */
+.glow-border-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden; /* Corta o excesso do disco giratório */
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  z-index: 1;
+}
+
+/* 2. O disco de luz giratório posicionado atrás */
+.glow-border-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    transparent,
+    transparent 60%,
+    var(--accent-primary) 85%,
+    #38bdf8 100%
+  );
+  animation: spin-glow 5s linear infinite;
+  z-index: -2;
+}
+
+/* 3. A camada de fundo interno que cobre o centro do disco */
+.glow-border-card::after {
+  content: '';
+  position: absolute;
+  inset: 2px; /* Espessura da borda visível: 2px */
+  background: #0d131f; /* Cor escura do interior */
+  border-radius: 22px;
+  z-index: -1;
+}
+
+/* 4. A animação de rotação contínua */
+@keyframes spin-glow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.contact-card {
+  background: linear-gradient(135deg, rgba(17, 23, 38, 0.9) 0%, rgba(10, 14, 23, 0.95) 100%);
+  border: 1px solid rgba(0, 245, 155, 0.2);
+  padding: 60px 30px;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.contact-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.contact-subtitle {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.custom-footer {
+  border-top: 1px solid var(--border-card);
+  padding: 30px 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 991px) {
+  .hero-title {
+    font-size: 2.4rem;
+  }
+  .section-spacing {
+    padding: 70px 0;
+  }
 }
