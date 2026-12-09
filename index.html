@@ -1,265 +1,744 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ygor Torres | Front-end Developer</title>
-  
+  <meta name="description" content="Portfólio interativo de Ygor Torres — Desenvolvedor Front-end com experiência em Análise de Dados (React, JavaScript, CSS3, SQL e SAS).">
+  <meta name="theme-color" content="#060911">
+  <title>Ygor Torres | Front-end Developer & Data Analyst</title>
+
+  <!-- Favicon SVG embutido (zero requisições extras) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060911'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='28' fill='%2300f59b'%3E%26lt;Y/%26gt;%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Display (Space Grotesk) + UI (Plus Jakarta Sans) + Code/Data (JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Ícones Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  
+
+  <!-- Nosso Design System CSS puro (sem Bootstrap!) -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Link de acessibilidade para navegação por teclado -->
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
-  <div class="ambient-glow glow-top-left"></div>
-  <div class="ambient-glow glow-bottom-right"></div>
+  <!-- Barra de progresso de leitura no topo -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
-    <div class="container">
-      <a class="navbar-brand brand-logo" href="#">
-        <span class="code-bracket">&lt;</span>YgorTorres<span class="code-bracket"> /&gt;</span>
+  <!-- Fundo interativo em HTML5 Canvas (Constelação de Dados + Easter Egg Data Rain) -->
+  <canvas id="constellationCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Glows atmosféricos sutis -->
+  <div class="ambient-glow glow-one" aria-hidden="true"></div>
+  <div class="ambient-glow glow-two" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       NAVBAR FLUTUANTE (Glassmorphism + Scroll-Spy + Command Palette + Tema)
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar container" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Voltar ao início">
+        <span class="brand-bracket">&lt;</span>Ygor<span class="brand-accent">Torres</span><span class="brand-bracket">/&gt;</span>
       </a>
-      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
-        <i class="fas fa-bars"></i>
-      </button>
 
-      <div class="collapse navbar-collapse" id="navContent">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
-          <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
-          <li class="nav-item"><a class="nav-link" href="#sobre">Sobre Mim</a></li>
-          <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
-          <li class="nav-item ms-lg-3">
-            <a class="btn btn-primary-custom" href="#contato">Fale Comigo</a>
-          </li>
-        </ul>
+      <ul class="nav-links" id="navLinks">
+        <li><a class="nav-link active" href="#inicio">Início</a></li>
+        <li><a class="nav-link" href="#data-lab">Data Lab</a></li>
+        <li><a class="nav-link" href="#projetos">Projetos</a></li>
+        <li><a class="nav-link" href="#sobre">Sobre</a></li>
+        <li><a class="nav-link" href="#habilidades">Stack</a></li>
+        <li><a class="nav-link" href="#contato">Contato</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="cmd-trigger"
+          id="openCmdBtn"
+          aria-label="Abrir paleta de comandos (Ctrl+K)"
+          title="Abrir Paleta de Comandos (Ctrl+K)"
+        >
+          <i class="fas fa-terminal" aria-hidden="true"></i>
+          <span class="cmd-trigger-text">Comandos</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="Alternar tema claro e escuro"
+          title="Alternar tema Claro / Escuro"
+        >
+          <i class="fas fa-sun" id="themeIcon" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-  <section id="inicio" class="hero-section">
-    <div class="container">
-      <div class="row align-items-center min-vh-100 py-5">
-        <div class="col-lg-7 text-lg-start text-center order-2 order-lg-1">
-          <div class="status-badge mb-3">
-            <span class="pulse-dot"></span> Disponível para novos projetos
+    <!-- Menu Mobile Deslizante -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="#inicio">Início</a></li>
+        <li><a class="mobile-nav-link" href="#data-lab">Data Lab (SQL &amp; Gráficos)</a></li>
+        <li><a class="mobile-nav-link" href="#projetos">Projetos em Destaque</a></li>
+        <li><a class="mobile-nav-link" href="#sobre">Sobre Mim</a></li>
+        <li><a class="mobile-nav-link" href="#habilidades">Stack Técnica</a></li>
+        <li><a class="mobile-nav-link" href="#contato">Fale Comigo</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         HERO SECTION: Front-end Craftsmanship + Data Telemetry Card
+         ==================================================================== -->
+    <section id="inicio" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Disponível para projetos &amp; oportunidades</span>
           </div>
+
+          <p class="hero-kicker mono">
+            <span class="kicker-prompt">&gt;_</span>
+            <span id="typewriterRole" aria-live="polite">Front-end Developer</span>
+            <span class="cursor-blink" aria-hidden="true">|</span>
+          </p>
+
           <h1 class="hero-title">
-            Criando interfaces modernas e <span class="gradient-text">experiências digitais</span>.
+            Transformo <span class="gradient-text">dados complexos</span> em interfaces
+            <span class="highlight-underline">memoráveis</span>.
           </h1>
+
           <p class="hero-subtitle">
-            Transformando conceitos complexos em interfaces fluidas, responsivas e intuitivas com React e JavaScript moderno.
+            Olá! Sou <strong>Ygor Torres</strong> — desenvolvedor Front-end e estudante de Ciência da Computação
+            com experiência em <strong>Análise de Dados (SQL &amp; SAS)</strong>. Uno código limpo, design responsivo e
+            pensamento analítico para construir aplicações web rápidas, interativas e orientadas a impacto.
           </p>
-          <div class="hero-actions d-flex gap-3 justify-content-lg-start justify-content-center flex-wrap">
-            <a href="#projetos" class="btn btn-primary-custom">Ver Projetos <i class="fas fa-arrow-right ms-2"></i></a>
-            <a href="https://github.com/ygortg" target="_blank" class="btn btn-outline-custom">
-              <i class="fab fa-github me-2"></i> GitHub
+
+          <div class="hero-cta">
+            <a href="#data-lab" class="btn btn-primary magnetic">
+              <i class="fas fa-diagram-project" aria-hidden="true"></i>
+              <span>Explorar Data Lab</span>
+              <i class="fas fa-arrow-right btn-arrow" aria-hidden="true"></i>
             </a>
-            <a href="https://www.linkedin.com/in/ygor-torres-b46118200" target="_blank" class="btn btn-outline-custom">
-              <i class="fab fa-linkedin me-2"></i> LinkedIn
+            <a href="#projetos" class="btn btn-secondary magnetic">
+              <span>Ver Projetos</span>
             </a>
-          </div>
-        </div>
-
-        <div class="col-lg-5 text-center order-1 order-lg-2 mb-5 mb-lg-0">
-          <div class="avatar-container">
-            <div class="avatar-glow"></div>
-            <img src="https://github.com/ygortg.png" alt="Ygor Torres" class="avatar-img">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projetos" class="py-5 section-spacing">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-tag">Portfólio</span>
-        <h2 class="section-title">Projetos em Destaque</h2>
-        <p class="section-desc">Algumas das aplicações que construí recentemente.</p>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-4">
-          <div class="project-card reveal-on-scroll">
-            <div class="project-img-wrapper">
-              <img src="assets/projeto01.png" alt="Gelateria Artesanal" class="project-img" onerror="this.src='https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&auto=format&fit=crop&q=80'">
+            <div class="hero-social-group">
+              <a href="https://github.com/ygortg" target="_blank" rel="noopener noreferrer" class="icon-btn social-btn" aria-label="GitHub de Ygor Torres" title="GitHub">
+                <i class="fab fa-github" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/ygor-torres-b46118200" target="_blank" rel="noopener noreferrer" class="icon-btn social-btn" aria-label="LinkedIn de Ygor Torres" title="LinkedIn">
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+              <button type="button" class="icon-btn social-btn copy-email-trigger" aria-label="Copiar e-mail ygort97@gmail.com" title="Copiar e-mail">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+              </button>
             </div>
-            <div class="project-body">
-              <h3 class="project-title">Gelateria Artesanal</h3>
-              <p class="project-text">Página web institucional moderna e interativa desenvolvida para apresentação de uma sorveteria artesanal.</p>
-              <div class="tech-tags">
-                <span>React</span>
-                <span>CSS3</span>
-                <span>Node.js</span>
-              </div>
-              <div class="project-footer">
-                <a href="https://gelateriaartesanal.netlify.app/" target="_blank" class="btn-card-action primary">
-                  <i class="fas fa-external-link-alt"></i> Demo
-                </a>
-                <a href="https://github.com/ygortg/sorveteria-artesanal" target="_blank" class="btn-card-action secondary">
-                  <i class="fab fa-github"></i> Código
-                </a>
-              </div>
+          </div>
+
+          <!-- Micro métricas rápidas no rodapé do Hero -->
+          <div class="hero-metrics">
+            <div class="mini-metric">
+              <span class="mini-metric-value mono">+3 Anos</span>
+              <span class="mini-metric-label">Código &amp; Estudo</span>
+            </div>
+            <div class="mini-metric-divider" aria-hidden="true"></div>
+            <div class="mini-metric">
+              <span class="mini-metric-value mono">UI + Data</span>
+              <span class="mini-metric-label">React, JS, SQL &amp; SAS</span>
+            </div>
+            <div class="mini-metric-divider" aria-hidden="true"></div>
+            <div class="mini-metric">
+              <span class="mini-metric-value mono">PT • EN • 中文</span>
+              <span class="mini-metric-label">Visão Global</span>
             </div>
           </div>
         </div>
 
-        <div class="col-md-6 col-lg-4">
-          <div class="project-card reveal-on-scroll">
-            <div class="project-img-wrapper">
-              <img src="assets/projeto02.png" alt="E-commerce Óculos" class="project-img" onerror="this.src='https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&auto=format&fit=crop&q=80'">
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">E-Commerce Óculos</h3>
-              <p class="project-text">Aplicação de comércio eletrônico com design responsivo, catálogo interativo e fluxo dinâmico de produtos.</p>
-              <div class="tech-tags">
-                <span>React</span>
-                <span>JavaScript</span>
-                <span>CSS Modules</span>
+        <!-- Cartão Interativo 3D Tilt + Telemetria de Perfil -->
+        <div class="hero-visual reveal">
+          <div class="telemetry-card spotlight-card tilt-card" data-tilt>
+            <div class="telemetry-header">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
               </div>
-              <div class="project-footer">
-                <a href="https://ygortg.github.io/e-commerce-oculos/" target="_blank" class="btn-card-action primary">
-                  <i class="fas fa-external-link-alt"></i> Demo
-                </a>
-                <a href="https://github.com/ygortg/e-commerce-oculos" target="_blank" class="btn-card-action secondary">
-                  <i class="fab fa-github"></i> Código
-                </a>
-              </div>
+              <span class="telemetry-badge mono">profile.telemetry // LIVE</span>
             </div>
-          </div>
-        </div>
 
-        <div class="col-md-6 col-lg-4">
-          <div class="project-card reveal-on-scroll">
-            <div class="project-img-wrapper">
-              <img src="assets/projeto03.png" alt="Agência de Branding" class="project-img" onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop&q=80'">
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">Agência de Branding</h3>
-              <p class="project-text">Landing page moderna e arrojada com foco em conversão e apresentação de cases de design digital.</p>
-              <div class="tech-tags">
-                <span>React</span>
-                <span>JavaScript</span>
-                <span>Animations</span>
+            <div class="telemetry-profile">
+              <div class="avatar-ring">
+                <img
+                  src="https://github.com/ygortg.png"
+                  alt="Foto de perfil de Ygor Torres"
+                  class="avatar-img"
+                  width="112"
+                  height="112"
+                  onerror="this.src='https://ui-avatars.com/api/?name=Ygor+Torres&background=00f59b&color=060911&size=256&bold=true'"
+                >
+                <span class="avatar-online" title="Online & aberto a oportunidades"></span>
               </div>
-              <div class="project-footer">
-                <a href="https://ygortg.github.io/agencia-branding-page/" target="_blank" class="btn-card-action primary">
-                  <i class="fas fa-external-link-alt"></i> Demo
-                </a>
-                <a href="https://github.com/ygortg/agencia-branding-page" target="_blank" class="btn-card-action secondary">
-                  <i class="fab fa-github"></i> Código
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="sobre" class="py-5 section-spacing alt-bg">
-    <div class="container">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6">
-          <span class="section-tag">Sobre Mim</span>
-          <h2 class="section-title text-start">Desenvolvedor focado em unir código limpo e design refinado.</h2>
-          <p class="about-text">
-            Sou desenvolvedor Full -Stack e estudante de Ciência da Computação. Minha atuação é focada na criação de aplicações web modernas, combinando arquitetura limpa, alta performance e atenção aos detalhes visuais.
-            No dia a dia, trabalho desenvolvendo soluções com React, JavaScript e ecossistema CSS moderno, sempre prezando por interfaces responsivas e código reutilizável.
-            Além do desenvolvimento, sou entusiasta do aprendizado contínuo e do estudo de idiomas, com comunicação em Inglês e estudos em Mandarim, o que amplia minha visão global e capacidade de colaboração.
-          </p>
-          <p class="about-text">
-            Constante estudante de novas ferramentas do ecossistema JavaScript e apaixonado pela exploração de novos idiomas e metodologias ágeis de desenvolvimento.
-          </p>
-        </div>
-        <div class="col-lg-6">
-          <div class="row g-3">
-            <div class="col-6">
-              <div class="stat-card">
-                <i class="fas fa-code-branch stat-icon"></i>
-                <h4 class="stat-number">+3 Anos</h4>
-                <p class="stat-label">Codando e Estudando</p>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="stat-card">
-                <i class="fas fa-layer-group stat-icon"></i>
-                <h4 class="stat-number">Clean Code</h4>
-                <p class="stat-label">UI/UX & Responsividade</p>
-              </div>
-            </div>
-            <div class="col-12">
-              <div class="stat-card horizontal">
-                <i class="fas fa-graduation-cap stat-icon"></i>
-                <div>
-                  <h5 class="mb-1 text-white">Ciência da Computação</h5>
-                  <p class="stat-label mb-0">Base sólida em lógica e arquitetura de software</p>
+              <div class="telemetry-identity">
+                <h2>Ygor Torres</h2>
+                <p class="mono">Front-end &amp; Data Analyst</p>
+                <div class="identity-chips">
+                  <span><i class="fab fa-react" aria-hidden="true"></i> React</span>
+                  <span><i class="fas fa-database" aria-hidden="true"></i> SQL</span>
+                  <span><i class="fas fa-chart-bar" aria-hidden="true"></i> SAS</span>
                 </div>
               </div>
             </div>
+
+            <!-- Gráfico Sparkline Interativo em SVG -->
+            <div class="sparkline-box">
+              <div class="sparkline-header">
+                <span class="sparkline-title">Evolução Técnica (UI + Dados)</span>
+                <span class="sparkline-value mono" id="sparklineReadout">Sinergia: 94%</span>
+              </div>
+              <svg
+                id="heroSparkline"
+                class="sparkline-svg"
+                viewBox="0 0 320 92"
+                role="img"
+                aria-label="Gráfico interativo de evolução técnica em Front-end e Análise de Dados"
+              ></svg>
+              <div class="sparkline-labels mono">
+                <span>HTML/CSS</span>
+                <span>JS ES6+</span>
+                <span>React</span>
+                <span>SQL</span>
+                <span>SAS</span>
+                <span>Data UI</span>
+              </div>
+            </div>
+
+            <!-- Rodapé do card com atalho interativo -->
+            <div class="telemetry-footer mono">
+              <span><i class="fas fa-circle-check" aria-hidden="true"></i> Clean Code</span>
+              <button type="button" class="telemetry-action" id="heroQuickQueryBtn">
+                Rodar SQL <i class="fas fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Badges flutuantes sutis -->
+          <div class="floating-chip chip-top" aria-hidden="true">
+            <i class="fas fa-code"></i>
+            <span>Zero Frameworks CSS</span>
+          </div>
+          <div class="floating-chip chip-bottom" aria-hidden="true">
+            <i class="fas fa-bolt"></i>
+            <span>Pressione <kbd>Ctrl</kbd> + <kbd>K</kbd></span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section id="habilidades" class="py-5 section-spacing">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-tag">Stack Técnica</span>
-        <h2 class="section-title">Tecnologias & Ferramentas</h2>
-        <p class="section-desc">O ecossistema que utilizo para construir soluções modernas.</p>
-      </div>
+      <!-- Indicador de Scroll -->
+      <a href="#data-lab" class="scroll-indicator" aria-label="Rolar para o Data Lab">
+        <span class="mouse-outline"><span class="mouse-wheel"></span></span>
+        <span class="mono">scroll</span>
+      </a>
+    </section>
 
-      <div class="skills-grid">
-        <div class="skill-pill reveal-on-scroll"><i class="fab fa-react" style="color: #61DAFB;"></i> React.js</div>
-        <div class="skill-pill reveal-on-scroll"><i class="fab fa-js-square" style="color: #F7DF1E;"></i> JavaScript (ES6+)</div>
-        <div class="skill-pill reveal-on-scroll"><i class="fab fa-html5" style="color: #E34F26;"></i> HTML5 Semântico</div>
-        <div class="skill-pill reveal-on-scroll"><i class="fab fa-css3-alt" style="color: #1572B6;"></i> CSS3 Avançado</div>
-        <div class="skill-pill reveal-on-scroll"><i class="fab fa-sass" style="color: #CC6699;"></i> Sass / SCSS</div>
-        <div class="skill-pill reveal-on-scroll"><i class="fab fa-bootstrap" style="color: #7952B3;"></i> Bootstrap 5</div>
-        <div class="skill-pill reveal-on-scroll"><i class="fab fa-node-js" style="color: #339933;"></i> Node.js</div>
-        <div class="skill-pill reveal-on-scroll"><i class="fab fa-git-alt" style="color: #F05032;"></i> Git & GitHub</div>
-        <div class="skill-pill reveal-on-scroll"><i class="fab fa-database" style="color: #4479A1;"></i> SQL</div>
-        <div class="skill-pill reveal-on-scroll"><i class="fas fa-chart-bar" style="color: #4D4D4D;"></i> SAS</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contato" class="py-5 section-spacing">
-    <div class="container">
-      <div class="contact-card glow-border-card text-center positon-relative">
-        <div class="status-badge mb-3 mx-auto">
-          <span class="pulse-dot"></span> Vamos conversar
+    <!-- ====================================================================
+         DATA LAB: O DIFERENCIAL INTERATIVO (Radar SVG + SQL/SAS Playground)
+         ==================================================================== -->
+    <section id="data-lab" class="section data-lab-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">// 01. INTERACTIVE DATA LAB</span>
+          <h2 class="section-title">Explore meu perfil como um <span class="gradient-text">Analista de Dados</span></h2>
+          <p class="section-desc">
+            Em vez de apenas listar habilidades em texto estático, interaja com os gráficos ao vivo ou execute consultas
+            <strong>SQL</strong> e <strong>SAS</strong> reais sobre meus dados profissionais.
+          </p>
         </div>
-        <h2 class="contact-title">Tem uma ideia em mente ou uma oportunidade?</h2>
-        <p class="contact-subtitle">Estou sempre aberto a novos projetos, colaborações e propostas.</p>
-        
-        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
-          <a href="mailto:ygort97@gmail.com" class="btn btn-primary-custom btn-lg">
-            <i class="fas fa-envelope me-2"></i> ygort97@gmail.com
-          </a>
-          <a href="https://www.linkedin.com/in/ygor-torres-b46118200" target="_blank" class="btn btn-outline-custom btn-lg">
-            <i class="fab fa-linkedin me-2"></i> Conectar no LinkedIn
-          </a>
+
+        <div class="datalab-grid">
+          <!-- Painel Esquerdo: Radar Chart SVG Dinâmico -->
+          <article class="lab-card spotlight-card reveal">
+            <div class="lab-card-header">
+              <div>
+                <span class="lab-badge mono"><i class="fas fa-compass" aria-hidden="true"></i> SVG DATA ENGINE</span>
+                <h3>Matriz de Competências</h3>
+              </div>
+              <div class="segmented-control" role="tablist" aria-label="Filtrar visão do gráfico radar">
+                <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-radar="all">Híbrido</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-radar="frontend">Front-end</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-radar="data">Dados</button>
+              </div>
+            </div>
+
+            <div class="radar-stage">
+              <svg
+                id="skillsRadarSvg"
+                class="radar-svg"
+                viewBox="0 0 360 320"
+                role="img"
+                aria-label="Gráfico radar de competências técnicas de Ygor Torres"
+              ></svg>
+            </div>
+
+            <div class="radar-summary">
+              <div class="radar-score-box">
+                <span class="radar-score mono" id="radarScore">90%</span>
+                <span class="radar-score-label" id="radarScoreLabel">Índice Híbrido UI + Dados</span>
+              </div>
+              <p class="radar-highlight" id="radarHighlight">
+                Conecta engenharia de interface com decisões orientadas a métricas.
+              </p>
+            </div>
+          </article>
+
+          <!-- Painel Direito: Mini Console SQL & SAS Interativo -->
+          <article class="lab-card sql-card spotlight-card reveal">
+            <div class="lab-card-header">
+              <div>
+                <span class="lab-badge mono"><i class="fas fa-database" aria-hidden="true"></i> SQL &amp; SAS SANDBOX</span>
+                <h3>Query Explorer Interativo</h3>
+              </div>
+              <span class="exec-meta mono" id="sqlExecMeta">11 ms • 4 rows</span>
+            </div>
+
+            <!-- Botões de consultas prontas -->
+            <div class="sql-presets" id="sqlPresets" role="group" aria-label="Consultas SQL e SAS prontas">
+              <!-- Preenchido via js/analytics.js -->
+            </div>
+
+            <!-- Editor visual de código -->
+            <div class="sql-editor-wrap">
+              <label for="sqlInput" class="sr-only">Consulta SQL ou SAS</label>
+              <textarea
+                id="sqlInput"
+                class="sql-textarea mono"
+                rows="4"
+                spellcheck="false"
+                aria-label="Editor de consulta SQL e SAS"
+              ></textarea>
+              <div class="sql-toolbar">
+                <span class="sql-hint mono">Dica: clique em um preset ou filtre por palavra-chave (ex: React, SQL, SAS, Inglês)</span>
+                <button type="button" class="btn btn-primary btn-sm" id="runSqlBtn">
+                  <i class="fas fa-play" aria-hidden="true"></i>
+                  <span>Executar</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tabela de Resultados + Barras de Métrica em Tempo Real -->
+            <div class="sql-results-wrap" aria-live="polite">
+              <div class="sql-table-scroll">
+                <table class="sql-table" id="sqlResultTable">
+                  <thead></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="sql-insight" id="sqlInsight">
+                <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                <p></p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="custom-footer">
-    <div class="container text-center">
-      <p class="mb-0">Desenvolvido com carinho e código limpo por <strong>Ygor Torres</strong>.</p>
+    <!-- ====================================================================
+         PROJETOS EM DESTAQUE (Filtros + Spotlight 3D + Modal Estudo de Caso)
+         ==================================================================== -->
+    <section id="projetos" class="section">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-tag mono">// 02. PORTFÓLIO SELECIONADO</span>
+            <h2 class="section-title">Projetos em Destaque</h2>
+            <p class="section-desc">
+              Aplicações reais desenvolvidas com foco em responsividade, experiência do usuário e código sustentável.
+            </p>
+          </div>
+
+          <div class="filter-pills" id="projectFilters" role="tablist" aria-label="Filtrar projetos por categoria">
+            <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+            <button type="button" class="filter-pill" data-filter="react" role="tab" aria-selected="false">React</button>
+            <button type="button" class="filter-pill" data-filter="ui" role="tab" aria-selected="false">UI &amp; Design</button>
+            <button type="button" class="filter-pill" data-filter="ecommerce" role="tab" aria-selected="false">E-Commerce</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Cards renderizados dinamicamente por js/main.js a partir de js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SOBRE MIM — BENTO GRID EDITORIAL
+         ==================================================================== -->
+    <section id="sobre" class="section alt-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">// 03. SOBRE MIM</span>
+          <h2 class="section-title">Código limpo, design refinado e <span class="gradient-text">pensamento analítico</span></h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card Principal (Bio) -->
+          <article class="bento-card bento-bio spotlight-card reveal">
+            <div class="bento-card-icon"><i class="fas fa-user-astronaut" aria-hidden="true"></i></div>
+            <h3>A interseção entre Front-end e Dados</h3>
+            <p>
+              Sou desenvolvedor Front-end e estudante de <strong>Ciência da Computação</strong>, com atuação também voltada
+              à <strong>Análise de Dados</strong>. Acredito que um grande produto digital nasce quando a estética da
+              interface caminha junto com a clareza das métricas.
+            </p>
+            <p>
+              No dia a dia, construo aplicações web com <strong>React, JavaScript (ES6+), HTML5 e CSS3 moderno</strong>,
+              sempre priorizando performance, acessibilidade e componentização. No universo de dados, utilizo
+              <strong>SQL e SAS</strong> para extrair padrões, estruturar informações e apoiar decisões inteligentes.
+            </p>
+            <div class="bento-tags mono">
+              <span>#CleanCode</span>
+              <span>#DataDrivenUI</span>
+              <span>#Responsividade</span>
+              <span>#AprendizadoContínuo</span>
+            </div>
+          </article>
+
+          <!-- KPI Animado 1 -->
+          <article class="bento-card bento-stat spotlight-card reveal">
+            <span class="bento-stat-tag mono">EXPERIÊNCIA</span>
+            <div class="bento-stat-number">
+              +<span class="count-up" data-target="3">0</span><span class="bento-stat-unit"> Anos</span>
+            </div>
+            <p>Codando, estudando arquitetura web e resolvendo problemas com dados.</p>
+          </article>
+
+          <!-- KPI Animado 2 -->
+          <article class="bento-card bento-stat spotlight-card reveal">
+            <span class="bento-stat-tag mono">ECOSSISTEMA</span>
+            <div class="bento-stat-number">
+              <span class="count-up" data-target="11">0</span><span class="bento-stat-unit">+</span>
+            </div>
+            <p>Tecnologias entre Front-end, Análise de Dados e engenharia de software.</p>
+          </article>
+
+          <!-- Formação Acadêmica -->
+          <article class="bento-card bento-edu spotlight-card reveal">
+            <div class="edu-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
+            <div>
+              <span class="bento-stat-tag mono">FORMAÇÃO</span>
+              <h4>Ciência da Computação</h4>
+              <p>Base sólida em algoritmos, estruturas de dados, banco de dados e arquitetura de software.</p>
+            </div>
+          </article>
+
+          <!-- Idiomas Interativos -->
+          <article class="bento-card bento-langs spotlight-card reveal">
+            <div class="bento-langs-header">
+              <div>
+                <span class="bento-stat-tag mono">VISÃO GLOBAL</span>
+                <h4>Idiomas &amp; Cultura</h4>
+              </div>
+              <span class="lang-greeting mono" id="langGreeting">Olá! 👋</span>
+            </div>
+            <p class="bento-langs-desc">Passe o mouse ou clique para testar a saudação:</p>
+            <div class="lang-pills">
+              <button type="button" class="lang-pill active" data-greeting="Olá! Vamos criar algo incrível 👋">
+                <strong>PT-BR</strong> <span>Nativo</span>
+              </button>
+              <button type="button" class="lang-pill" data-greeting="Hello! Let's build together 🚀">
+                <strong>EN</strong> <span>Comunicação</span>
+              </button>
+              <button type="button" class="lang-pill" data-greeting="你好 (Nǐ hǎo)! 学习中文中 ✨">
+                <strong>中文</strong> <span>Mandarim (Estudo)</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Pipeline Visual: Do SQL ao Pixel -->
+          <article class="bento-card bento-pipeline spotlight-card reveal">
+            <span class="bento-stat-tag mono">WORKFLOW HÍBRIDO</span>
+            <h4>Do Dado Bruto ao Pixel Final</h4>
+            <div class="pipeline-steps">
+              <div class="pipe-step">
+                <div class="pipe-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+                <div>
+                  <strong>1. Extração &amp; Análise</strong>
+                  <span>SQL &amp; SAS para limpar e modelar métricas</span>
+                </div>
+              </div>
+              <div class="pipe-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i></div>
+              <div class="pipe-step">
+                <div class="pipe-icon"><i class="fas fa-compass-drafting" aria-hidden="true"></i></div>
+                <div>
+                  <strong>2. Arquitetura UI/UX</strong>
+                  <span>Hierarquia visual, design system e responsividade</span>
+                </div>
+              </div>
+              <div class="pipe-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i></div>
+              <div class="pipe-step">
+                <div class="pipe-icon"><i class="fas fa-code" aria-hidden="true"></i></div>
+                <div>
+                  <strong>3. Interface Interativa</strong>
+                  <span>React, JS ES6+ e CSS3 com alta performance</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STACK TÉCNICA (Interativa com Filtros e Indicadores de Proficiência)
+         ==================================================================== -->
+    <section id="habilidades" class="section">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-tag mono">// 04. STACK TÉCNICA</span>
+            <h2 class="section-title">Tecnologias &amp; Ferramentas</h2>
+            <p class="section-desc">
+              Filtre por área para explorar como combino desenvolvimento Front-end e Análise de Dados.
+            </p>
+          </div>
+
+          <div class="filter-pills" id="skillFilters" role="tablist" aria-label="Filtrar habilidades por categoria">
+            <button type="button" class="filter-pill active" data-skill-filter="all" role="tab" aria-selected="true">Todas</button>
+            <button type="button" class="filter-pill" data-skill-filter="frontend" role="tab" aria-selected="false">Front-end</button>
+            <button type="button" class="filter-pill" data-skill-filter="data" role="tab" aria-selected="false">Análise de Dados</button>
+            <button type="button" class="filter-pill" data-skill-filter="tools" role="tab" aria-selected="false">Core &amp; Tools</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Renderizado dinamicamente por js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTATO INTERATIVO (Hub de Conexão + Formulário Inteligente)
+         ==================================================================== -->
+    <section id="contato" class="section alt-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">// 05. CONTATO</span>
+          <h2 class="section-title">Vamos construir algo <span class="gradient-text">extraordinário</span>?</h2>
+          <p class="section-desc">
+            Aberto a oportunidades em Front-end, Análise de Dados, projetos freelance e colaborações técnicas.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Coluna Esquerda: Canais Rápidos & Relógio Local -->
+          <aside class="contact-info-col reveal">
+            <div class="contact-status-card spotlight-card">
+              <div class="status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Disponível para conversas</span>
+              </div>
+              <h3>Conexão Direta</h3>
+              <p>
+                Prefere falar diretamente? Copie meu e-mail com um clique ou me chame no LinkedIn e GitHub.
+              </p>
+
+              <div class="live-clock-box mono">
+                <i class="fas fa-clock" aria-hidden="true"></i>
+                <span>Horário local (Brasil):</span>
+                <strong id="liveClock">--:--:--</strong>
+              </div>
+
+              <div class="direct-links">
+                <div class="direct-link-card">
+                  <div class="direct-link-meta">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    <div>
+                      <span class="direct-label">E-mail</span>
+                      <strong class="mono">ygort97@gmail.com</strong>
+                    </div>
+                  </div>
+                  <button type="button" class="btn-chip copy-email-trigger" aria-label="Copiar e-mail para área de transferência">
+                    <i class="fas fa-copy" aria-hidden="true"></i> Copiar
+                  </button>
+                </div>
+
+                <a href="https://www.linkedin.com/in/ygor-torres-b46118200" target="_blank" rel="noopener noreferrer" class="direct-link-card interactive">
+                  <div class="direct-link-meta">
+                    <i class="fab fa-linkedin" aria-hidden="true"></i>
+                    <div>
+                      <span class="direct-label">LinkedIn</span>
+                      <strong>in/ygor-torres</strong>
+                    </div>
+                  </div>
+                  <i class="fas fa-arrow-up-right-from-square link-ext" aria-hidden="true"></i>
+                </a>
+
+                <a href="https://github.com/ygortg" target="_blank" rel="noopener noreferrer" class="direct-link-card interactive">
+                  <div class="direct-link-meta">
+                    <i class="fab fa-github" aria-hidden="true"></i>
+                    <div>
+                      <span class="direct-label">GitHub</span>
+                      <strong>github.com/ygortg</strong>
+                    </div>
+                  </div>
+                  <i class="fas fa-arrow-up-right-from-square link-ext" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Coluna Direita: Formulário Inteligente com Validação -->
+          <div class="contact-form-card spotlight-card reveal">
+            <form id="contactForm" novalidate>
+              <div class="form-topic-group">
+                <span class="form-label">Sobre o que vamos falar?</span>
+                <div class="topic-chips" id="topicChips" role="radiogroup" aria-label="Assunto da mensagem">
+                  <button type="button" class="topic-chip active" data-topic="Oportunidade Front-end" aria-checked="true" role="radio">Front-end</button>
+                  <button type="button" class="topic-chip" data-topic="Análise de Dados / Dashboard" aria-checked="false" role="radio">Análise de Dados</button>
+                  <button type="button" class="topic-chip" data-topic="Projeto Freelance" aria-checked="false" role="radio">Freelance</button>
+                  <button type="button" class="topic-chip" data-topic="Networking / Outro" aria-checked="false" role="radio">Outro</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field-group">
+                  <label for="senderName" class="form-label">Seu nome *</label>
+                  <input type="text" id="senderName" name="name" placeholder="Ex: Ana Silva" required autocomplete="name">
+                  <span class="field-error" id="nameError" aria-live="polite"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="senderEmail" class="form-label">Seu e-mail *</label>
+                  <input type="email" id="senderEmail" name="email" placeholder="ana@empresa.com" required autocomplete="email">
+                  <span class="field-error" id="emailError" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="label-between">
+                  <label for="senderMessage" class="form-label">Mensagem *</label>
+                  <span class="char-counter mono" id="charCounter">0 / 500</span>
+                </div>
+                <textarea
+                  id="senderMessage"
+                  name="message"
+                  rows="4"
+                  maxlength="500"
+                  placeholder="Conte brevemente sobre o projeto, vaga ou desafio de dados/interface..."
+                  required
+                ></textarea>
+                <span class="field-error" id="messageError" aria-live="polite"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary magnetic">
+                  <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                  <span>Abrir no App de E-mail</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="copyDraftBtn">
+                  <i class="fas fa-clipboard-check" aria-hidden="true"></i>
+                  <span>Copiar Mensagem Pronta</span>
+                </button>
+              </div>
+              <p class="form-footnote">
+                <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                100% estático e privado — pronto para conectar Formspree ou EmailJS quando desejar.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#inicio">
+          <span class="brand-bracket">&lt;</span>Ygor<span class="brand-accent">Torres</span><span class="brand-bracket">/&gt;</span>
+        </a>
+        <p>Desenvolvido com HTML5 semântico, CSS3 moderno e JavaScript puro — unindo código e dados.</p>
+      </div>
+
+      <div class="footer-meta">
+        <button type="button" class="easter-egg-btn mono" id="matrixToggleBtn" title="Ativar modo visual Data Rain no fundo">
+          <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+          <span>Modo Data Rain</span>
+        </button>
+        <span class="footer-shortcut mono">Atalho: <kbd>Ctrl</kbd>+<kbd>K</kbd></span>
+      </div>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="script.js"></script>
+
+  <!-- ======================================================================
+       MODAL DE DETALHES DO PROJETO (<dialog> Nativo Acessível)
+       ====================================================================== -->
+  <dialog class="modal-dialog project-modal" id="projectModal" aria-labelledby="modalProjectTitle">
+    <div class="modal-surface">
+      <button type="button" class="modal-close" id="closeProjectModal" aria-label="Fechar detalhes do projeto">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div id="projectModalContent">
+        <!-- Preenchido dinamicamente por js/main.js -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ======================================================================
+       COMMAND PALETTE (Ctrl + K) — Navegação & Ações Rápidas Estilo IDE
+       ====================================================================== -->
+  <dialog class="modal-dialog cmd-modal" id="commandPalette" aria-label="Paleta de comandos rápidos">
+    <div class="cmd-surface">
+      <div class="cmd-input-wrap">
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <input
+          type="text"
+          id="cmdSearchInput"
+          class="cmd-input"
+          placeholder="Digite um comando, seção ou ação... (ex: sql, tema, email, projetos)"
+          autocomplete="off"
+        >
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmdList" role="listbox">
+        <!-- Preenchido dinamicamente por js/main.js -->
+      </ul>
+      <div class="cmd-footer mono">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> executar</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Notificações Toast -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts modulares com defer (funcionam localmente via file:// e no GitHub Pages) -->
+  <script src="js/data.js" defer></script>
+  <script src="js/canvas.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
