@@ -153,6 +153,87 @@ window.PORTFOLIO_DATA = {
       tags: ['React', 'JavaScript', 'Animations', 'Theme UI'],
       demoUrl: 'https://ygortg.github.io/agencia-branding-page/',
       repoUrl: 'https://github.com/ygortg/agencia-branding-page'
+    },
+    {
+      id: 'caca-jogos',
+      title: 'CaçaJogos',
+      subtitle: 'Single Page Application de Catálogo de Jogos',
+      category: ['ui', 'Python'],
+      categoryLabel: 'Python & Front-end',
+      year: '2026',
+      image: 'assets/projeto04.png',
+      fallbackImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80',
+      description:
+        'Single Page Application para catálogo de jogos, com interface moderna e experiência de usuário otimizada.',
+      challenge:
+        'Construir uma aplicação performática e intuitiva para navegação em catálogos de jogos, com foco em usabilidade e design responsivo.',
+      architecture: [
+        'Gerenciamento de API para integração com backend e obtenção de dados de jogos.',
+        'Banco de dados estruturado para suportar consultas rápidas e eficientes.',
+        'Interatividade com bots de Discord para notificações e atualizações de preço de jogos.',
+      ],
+      metrics: [
+        { label: 'Interatividade', value: 'Bots de Discord' },
+        { label: 'Objetivo', value: 'Pesquisa de Preços de Jogos' },
+        { label: 'Stack', value: 'HTML, CSS, Python' }
+      ],
+      tags: ['HTML', 'Python', 'Discord Bots'],
+      demoUrl: 'https://github.com/ygortg/CacaJogos',
+      repoUrl: 'https://github.com/ygortg/CacaJogos'
+    },
+    {
+      id: 'cmlife',
+      title: 'CMLife',
+      subtitle: 'Página Institucional de Clínica Médica com Agendamento Online',
+      category: ['ui'],
+      categoryLabel: 'Front-end',
+      year: '2022',
+      image: 'assets/projeto05.png',
+      fallbackImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80',
+      description:
+        'Página institucional para clínica médica, com informações sobre serviços, equipe e agendamento online de consultas.',
+      challenge:
+        'Criar uma interface clara e acessível para pacientes, com destaque para agendamento online e informações de contato.',
+      architecture: [
+        'Estruturação semântica para boa acessibilidade e SEO inicial',
+        'Design responsivo para dispositivos móveis e desktops',
+        'Utilização de CSS3 e HTML5 para estilização e layout',
+      ],
+      metrics: [
+        { label: 'Interatividade', value: 'Interface Responsiva' },
+        { label: 'Objetivo', value: 'Agendamento Online' },
+        { label: 'Stack', value: 'HTML, CSS' }
+      ],
+      tags: ['HTML', 'CSS'],
+      demoUrl: 'https://ygortg.github.io/pagina-cmlife/',
+      repoUrl: 'https://github.com/ygortg/pagina-cmlife'
+    },
+        {
+      id: 'doctorcare',
+      title: 'DoctorCare',
+      subtitle: 'Single Page Application de Clínica Médica com Agendamento Online',
+      category: ['ui'],
+      categoryLabel: 'Front-end',
+      year: '2022',
+      image: 'assets/projeto06.png',
+      fallbackImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80',
+      description:
+        'Single Page Application para clínica médica, com informações sobre serviços, equipe e agendamento online de consultas.',
+      challenge:
+        'Criar uma interface clara e acessível para pacientes, com destaque para agendamento online e informações de contato.',
+      architecture: [
+        'Estruturação semântica para boa acessibilidade e SEO inicial',
+        'Design responsivo para dispositivos móveis e desktops',
+        'Utilização de CSS3 e HTML5 para estilização e layout',
+      ],
+      metrics: [
+        { label: 'Interatividade', value: 'Interface Responsiva' },
+        { label: 'Objetivo', value: 'Agendamento Online' },
+        { label: 'Stack', value: 'HTML, CSS' }
+      ],
+      tags: ['HTML', 'CSS'],
+      demoUrl: 'https://ygortg.github.io/doctorCare/',
+      repoUrl: 'https://github.com/ygortg/doctorCare'
     }
   ],
 
