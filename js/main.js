@@ -249,6 +249,10 @@
       link.addEventListener('click', () => setMobileOpen(false));
     });
 
+    // Atalho global para fechar drawer mobile se estiver aberto
+    window.PortfolioActions = window.PortfolioActions || {};
+    window.PortfolioActions.closeMobileDrawer = () => setMobileOpen(false);
+
     // Atalho do Telemetry Card no Hero para pular e rodar SQL
     document.getElementById('heroQuickQueryBtn')?.addEventListener('click', () => {
       document.getElementById('data-lab')?.scrollIntoView({ behavior: 'smooth' });
@@ -515,6 +519,108 @@
   }
 
   /* --------------------------------------------------------------------------
+     8.5. CENTRAL DE CURRÍCULOS (Modal Dual-Track Full-Stack & Analista de Dados)
+     -------------------------------------------------------------------------- */
+  function initResumeHub() {
+    const modal = document.getElementById('resumeModal');
+    const grid = document.getElementById('resumeCardsGrid');
+    const closeBtn = document.getElementById('closeResumeModal');
+    const triggers = document.querySelectorAll('.open-resume-trigger');
+
+    if (!modal || !grid || !Array.isArray(DATA.resumes)) return;
+
+    function triggerProgrammaticDownload(resume) {
+      const link = document.createElement('a');
+      link.href = resume.filePath;
+      link.download = resume.downloadName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast(`Download iniciado: Currículo ${resume.title} (PDF)`, 'fas fa-file-arrow-down');
+    }
+
+    function renderResumeCards() {
+      grid.innerHTML = DATA.resumes
+        .map(
+          (cv) => `
+          <article class="resume-track-card spotlight-card ${cv.accent === 'secondary' ? 'track-secondary' : ''}">
+            <div class="resume-track-top">
+              <span class="resume-track-badge mono">${cv.badge}</span>
+              <div class="resume-track-icon">
+                <i class="${cv.icon}" aria-hidden="true"></i>
+              </div>
+            </div>
+
+            <h4>${cv.title}</h4>
+            <p class="resume-track-sub mono">${cv.subtitle}</p>
+            <p class="resume-track-summary">${cv.summary}</p>
+
+            <ul class="resume-highlights">
+              ${cv.highlights.map((item) => `<li>${item}</li>`).join('')}
+            </ul>
+
+            <div class="resume-ideal-box">
+              <strong>Indicado para:</strong> ${cv.idealFor}
+            </div>
+
+            <div class="resume-track-actions">
+              <a
+                href="${cv.filePath}"
+                download="${cv.downloadName}"
+                class="btn btn-primary cv-download-link"
+                data-cv-label="${cv.title}"
+              >
+                <i class="fas fa-download" aria-hidden="true"></i>
+                <span>Baixar PDF</span>
+              </a>
+              <a
+                href="${cv.filePath}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+                title="Visualizar PDF em uma nova aba"
+              >
+                <i class="fas fa-eye" aria-hidden="true"></i>
+                <span>Ver</span>
+              </a>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function openResumeModal() {
+      window.PortfolioActions?.closeMobileDrawer?.();
+      modal.showModal();
+    }
+
+    renderResumeCards();
+
+    triggers.forEach((btn) => btn.addEventListener('click', openResumeModal));
+    closeBtn?.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    // Feedback Toast em qualquer clique de download de currículo (Modal ou Contato)
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('.cv-download-link');
+      if (!link) return;
+      const label = link.dataset.cvLabel || 'PDF';
+      showToast(`Download iniciado: Currículo ${label} (PDF)`, 'fas fa-file-arrow-down');
+    });
+
+    // Expõe ações para a Command Palette (Ctrl+K)
+    window.PortfolioActions = window.PortfolioActions || {};
+    window.PortfolioActions.openResumeModal = openResumeModal;
+    window.PortfolioActions.downloadResumeById = (id) => {
+      const found = DATA.resumes.find((r) => r.id === id);
+      if (found) triggerProgrammaticDownload(found);
+    };
+  }
+
+  /* --------------------------------------------------------------------------
      9. COMMAND PALETTE (Ctrl + K) + EASTER EGG DATA RAIN
      -------------------------------------------------------------------------- */
   function initCommandPalette() {
@@ -538,6 +644,27 @@
     matrixBtn?.addEventListener('click', toggleDataRain);
 
     const commands = [
+      {
+        label: 'Abrir Central de Currículos (Full-Stack & Dados)',
+        category: 'Currículo',
+        icon: 'fas fa-file-arrow-down',
+        keywords: 'curriculo cv resume pdf baixar download recrutador',
+        action: () => window.PortfolioActions?.openResumeModal?.()
+      },
+      {
+        label: 'Baixar Currículo — Desenvolvedor Full-Stack (PDF)',
+        category: 'Download',
+        icon: 'fas fa-code',
+        keywords: 'curriculo cv fullstack dev c# dotnet react python pdf baixar',
+        action: () => window.PortfolioActions?.downloadResumeById?.('fullstack')
+      },
+      {
+        label: 'Baixar Currículo — Analista de Dados (PDF)',
+        category: 'Download',
+        icon: 'fas fa-chart-line',
+        keywords: 'curriculo cv analista dados data analytics sql sas databricks pdf baixar',
+        action: () => window.PortfolioActions?.downloadResumeById?.('data')
+      },
       {
         label: 'Ir para Data Lab (Radar + SQL/SAS)',
         category: 'Seção',
@@ -848,6 +975,7 @@
   initProjects();
   initSkills();
   initLanguageInteractive();
+  initResumeHub();
   initCommandPalette();
   initContact();
 })();

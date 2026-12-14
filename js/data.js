@@ -12,16 +12,61 @@
 window.PORTFOLIO_DATA = {
   profile: {
     name: 'Ygor Torres',
+    fullName: 'Ygor Torres Gomes',
+    location: 'Rio de Janeiro, RJ',
     email: 'ygort97@gmail.com',
     github: 'https://github.com/ygortg',
     linkedin: 'https://www.linkedin.com/in/ygor-torres-b46118200',
     roles: [
-      'Front-end Developer',
+      'Desenvolvedor Full-Stack',
       'Analista de Dados (SQL & SAS)',
-      'Engenheiro de Interfaces',
-      'Estudante de Ciência da Computação'
+      'Front-end & UI Engineer',
+      'Python • C# .NET • React • Databricks'
     ]
   },
+
+  /**
+   * Central de Currículos (PDF) para Recrutadores
+   * Basta substituir os arquivos em assets/curriculos/ mantendo o nome, ou atualizar os caminhos aqui.
+   */
+  resumes: [
+    {
+      id: 'fullstack',
+      badge: 'TRILHA ENGENHARIA',
+      title: 'Desenvolvedor Full-Stack',
+      subtitle: 'C# • .NET • React • AngularJS • Python • SQL',
+      icon: 'fas fa-code',
+      accent: 'primary',
+      filePath: 'assets/curriculos/Ygor_Torres_Curriculo_FullStack.pdf',
+      downloadName: 'Ygor_Torres_Curriculo_FullStack.pdf',
+      summary:
+        'Foco em construção de sistemas corporativos, interfaces responsivas, APIs REST, refatoração de código legado e integração com SQL Server e Oracle.',
+      highlights: [
+        'NSP Tecnologia — Dev Full-Stack Jr (C# .NET, AngularJS, SQL Server & Oracle)',
+        'Bradesco Financiamentos — Data Analytics em bases com milhões de registros',
+        'Projetos em Python (FastAPI), React e certificação Inglês C1 (EF SET)'
+      ],
+      idealFor: 'Vagas de Front-end, Back-end ou Full-Stack (Web & APIs)'
+    },
+    {
+      id: 'data',
+      badge: 'TRILHA ANALYTICS',
+      title: 'Analista de Dados',
+      subtitle: 'SQL • SAS • Python • Databricks • Modelagem de KPIs',
+      icon: 'fas fa-chart-line',
+      accent: 'secondary',
+      filePath: 'assets/curriculos/Ygor_Torres_Curriculo_Analista_Dados.pdf',
+      downloadName: 'Ygor_Torres_Curriculo_Analista_Dados.pdf',
+      summary:
+        'Foco em extração e tratamento de grandes volumes de dados (SQL e SAS), políticas de crédito, avaliação de riscos, KPIs estratégicos e Databricks.',
+      highlights: [
+        'Bradesco Financiamentos — 2 anos em Data Analytics (SQL, SAS & Motor de Crédito)',
+        'NSP Tecnologia — Relatórios Crystal Reports e otimização de consultas SQL/Oracle',
+        'Pipelines em Python, estudos em Databricks (Lakehouse/Delta Lake) e Inglês C1'
+      ],
+      idealFor: 'Vagas de Data Analytics, BI, Crédito, Risco ou Dados com Python/SQL'
+    }
+  ],
 
   /**
    * Projetos em Destaque
@@ -115,17 +160,17 @@ window.PORTFOLIO_DATA = {
    * Matriz de Competências (usada tanto nos cards quanto no gráfico analítico)
    */
   skills: [
-    { name: 'React.js', area: 'frontend', level: 88, icon: 'fab fa-react', color: '#61DAFB', detail: 'SPA, Hooks, Componentização e Estado' },
-    { name: 'JavaScript (ES6+)', area: 'frontend', level: 90, icon: 'fab fa-js-square', color: '#F7DF1E', detail: 'DOM, Async/Await, Fetch, Arquitetura Modular' },
+    { name: 'React.js & AngularJS', area: 'frontend', level: 88, icon: 'fab fa-react', color: '#61DAFB', detail: 'SPAs, Hooks, Componentização e Interfaces Corporativas' },
+    { name: 'JavaScript / TypeScript', area: 'frontend', level: 90, icon: 'fab fa-js-square', color: '#F7DF1E', detail: 'ES6+, DOM, Async/Await, Fetch e Arquitetura Modular' },
     { name: 'HTML5 Semântico', area: 'frontend', level: 95, icon: 'fab fa-html5', color: '#E34F26', detail: 'Acessibilidade (ARIA), SEO e Estrutura Limpa' },
-    { name: 'CSS3 Avançado', area: 'frontend', level: 92, icon: 'fab fa-css3-alt', color: '#38BDF8', detail: 'Grid, Flexbox, Variáveis, Animações e Glass UI' },
-    { name: 'Sass / SCSS', area: 'frontend', level: 82, icon: 'fab fa-sass', color: '#CC6699', detail: 'Mixins, Partials e Design Systems escaláveis' },
-    { name: 'SQL', area: 'data', level: 88, icon: 'fas fa-database', color: '#00F59B', detail: 'Joins, CTEs, Agregações, Modelagem e KPIs' },
-    { name: 'SAS', area: 'data', level: 84, icon: 'fas fa-chart-bar', color: '#38BDF8', detail: 'DATA Step, PROC SQL, PROC SUMMARY e Relatórios' },
-    { name: 'Visualização & KPIs', area: 'data', level: 86, icon: 'fas fa-chart-line', color: '#FBBF24', detail: 'Storytelling com dados, Dashboards e Métricas' },
-    { name: 'Node.js', area: 'tools', level: 76, icon: 'fab fa-node-js', color: '#339933', detail: 'APIs REST, Ecossistema NPM e Scripts' },
-    { name: 'Git & GitHub', area: 'tools', level: 88, icon: 'fab fa-git-alt', color: '#F05032', detail: 'Versionamento, Branches, PRs e GitHub Pages' },
-    { name: 'Bootstrap 5', area: 'tools', level: 85, icon: 'fab fa-bootstrap', color: '#9D7BFF', detail: 'Prototipação ágil e sistemas responsivos' }
+    { name: 'CSS3 & Sass / SCSS', area: 'frontend', level: 92, icon: 'fab fa-css3-alt', color: '#38BDF8', detail: 'Grid, Flexbox, Variáveis, Animações e Design Responsivo' },
+    { name: 'SQL (Server, Oracle, SQLite)', area: 'data', level: 92, icon: 'fas fa-database', color: '#00F59B', detail: 'Bases volumosas, CTEs, Joins, Otimização e Modelagem de KPIs' },
+    { name: 'SAS', area: 'data', level: 88, icon: 'fas fa-chart-bar', color: '#38BDF8', detail: 'DATA Step, PROC SQL, Políticas de Crédito e Monitoramento' },
+    { name: 'Python (FastAPI & Dados)', area: 'data', level: 84, icon: 'fab fa-python', color: '#FBBF24', detail: 'Ingestão via APIs, Automação, FastAPI e Rotinas Analíticas' },
+    { name: 'Databricks & Crystal Reports', area: 'data', level: 80, icon: 'fas fa-chart-line', color: '#FF6B4A', detail: 'Lakehouse, Delta Lake e Relatórios Gerenciais Corporativos' },
+    { name: 'C# & .NET', area: 'tools', level: 85, icon: 'fas fa-server', color: '#9D7BFF', detail: 'Serviços Back-end, APIs RESTful e Refatoração de Legado' },
+    { name: 'Node.js', area: 'tools', level: 78, icon: 'fab fa-node-js', color: '#339933', detail: 'APIs REST, Ecossistema NPM e Scripts de Automação' },
+    { name: 'Git & GitHub', area: 'tools', level: 88, icon: 'fab fa-git-alt', color: '#F05032', detail: 'Versionamento, Branches, PRs, Clean Code e GitHub Pages' }
   ],
 
   /**
@@ -228,27 +273,27 @@ ORDER BY proficiencia_pct DESC;`,
     },
     {
       id: 'sas-summary',
-      label: 'Resumo de Carreira (SAS)',
+      label: 'Experiência Profissional (SAS)',
       badge: 'SAS',
       query: `PROC SQL;
-  SELECT dimensao, indicador, score_impacto
-  FROM ygor.perfil_profissional
-  ORDER BY score_impacto DESC;
+  SELECT empresa, atuacao, periodo, impacto_score
+  FROM ygor.experiencia_profissional
+  ORDER BY impacto_score DESC;
 QUIT;`,
       execTimeMs: 14,
-      columns: ['dimensao', 'indicador', 'score_impacto'],
-      metricColumn: 'score_impacto',
+      columns: ['empresa', 'atuacao', 'periodo', 'impacto_score'],
+      metricColumn: 'impacto_score',
       rows: [
-        { dimensao: 'Experiência & Estudo', indicador: '+3 Anos em Código & Dados', score_impacto: 94 },
-        { dimensao: 'Formação Acadêmica', indicador: 'Ciência da Computação', score_impacto: 92 },
-        { dimensao: 'Qualidade Técnica', indicador: 'Clean Code & UI Responsiva', score_impacto: 90 },
-        { dimensao: 'Visão Global', indicador: 'Português, Inglês & Mandarim', score_impacto: 85 }
+        { empresa: 'Bradesco Financiamentos', atuacao: 'Data Analytics (SQL, SAS, Crédito & KPIs)', periodo: '2 anos', impacto_score: 96 },
+        { empresa: 'NSP Tecnologia', atuacao: 'Dev Full-Stack Jr (C# .NET, AngularJS, SQL/Oracle)', periodo: '1a 10m', impacto_score: 92 },
+        { empresa: 'UVA — Ciência da Computação', atuacao: 'Bacharelado + Base em Engenharia (UniCarioca)', periodo: 'Em curso', impacto_score: 90 },
+        { empresa: 'EF SET Inglês C1', atuacao: 'Certificação Internacional (65/100)', periodo: 'Certificado', impacto_score: 94 }
       ],
-      insight: 'Base acadêmica em Ciência da Computação + prática em Front-end e SAS entregam rigor lógico e acabamento visual.'
+      insight: 'Quase 4 anos combinados entre Engenharia Full-Stack (NSP Tecnologia) e Data Analytics no setor financeiro (Bradesco Financiamentos).'
     },
     {
       id: 'idiomas',
-      label: 'Idiomas & Colaboração',
+      label: 'Idiomas & Certificações',
       badge: 'SQL',
       query: `SELECT idioma, saudacao, nivel, progresso_pct
 FROM ygor_idiomas
@@ -258,10 +303,11 @@ ORDER BY progresso_pct DESC;`,
       metricColumn: 'progresso_pct',
       rows: [
         { idioma: 'Português (BR)', saudacao: 'Olá, vamos construir!', nivel: 'Nativo', progresso_pct: 100 },
-        { idioma: 'Inglês', saudacao: 'Hello, let’s build!', nivel: 'Comunicação Profissional', progresso_pct: 82 },
-        { idioma: 'Mandarim (中文)', saudacao: '你好! (Nǐ hǎo)', nivel: 'Em estudo contínuo', progresso_pct: 38 }
+        { idioma: 'Inglês', saudacao: 'Hello, let’s build!', nivel: 'Avançado — Certificado C1 (EF SET)', progresso_pct: 92 },
+        { idioma: 'Espanhol', saudacao: '¡Hola! Vamos a crear', nivel: 'Básico', progresso_pct: 45 },
+        { idioma: 'Mandarim (中文)', saudacao: '你好! (Nǐ hǎo)', nivel: 'Básico (Em estudo)', progresso_pct: 38 }
       ],
-      insight: 'Estudar idiomas tão distintos quanto Inglês e Mandarim reflete disciplina, curiosidade cultural e aprendizado contínuo.'
+      insight: 'Certificação internacional EF SET C1 em Inglês aliada ao estudo de Espanhol e Mandarim para atuação em times globais.'
     }
   ]
 };

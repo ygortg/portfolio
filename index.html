@@ -56,6 +56,16 @@
       <div class="nav-actions">
         <button
           type="button"
+          class="cv-nav-btn open-resume-trigger"
+          aria-label="Abrir central de currículos em PDF"
+          title="Baixar Currículo (Full-Stack ou Analista de Dados)"
+        >
+          <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
+          <span>Currículos</span>
+        </button>
+
+        <button
+          type="button"
           class="cmd-trigger"
           id="openCmdBtn"
           aria-label="Abrir paleta de comandos (Ctrl+K)"
@@ -98,6 +108,11 @@
         <li><a class="mobile-nav-link" href="#sobre">Sobre Mim</a></li>
         <li><a class="mobile-nav-link" href="#habilidades">Stack Técnica</a></li>
         <li><a class="mobile-nav-link" href="#contato">Fale Comigo</a></li>
+        <li>
+          <button type="button" class="mobile-nav-link mobile-cv-btn open-resume-trigger">
+            <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Baixar Currículos (PDF)
+          </button>
+        </li>
       </ul>
     </div>
   </header>
@@ -127,7 +142,7 @@
 
           <p class="hero-subtitle">
             Olá! Sou <strong>Ygor Torres</strong> — desenvolvedor Front-end e estudante de Ciência da Computação
-            com experiência em <strong>Análise de Dados (SQL &amp; SAS)</strong>. Um código limpo, design responsivo e
+            com experiência em <strong>Análise de Dados (SQL &amp; SAS)</strong>. Uno código limpo, design responsivo e
             pensamento analítico para construir aplicações web rápidas, interativas e orientadas a impacto.
           </p>
 
@@ -137,9 +152,10 @@
               <span>Explorar Data Lab</span>
               <i class="fas fa-arrow-right btn-arrow" aria-hidden="true"></i>
             </a>
-            <a href="#projetos" class="btn btn-secondary magnetic">
-              <span>Ver Projetos</span>
-            </a>
+            <button type="button" class="btn btn-secondary magnetic open-resume-trigger">
+              <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
+              <span>Baixar Currículo</span>
+            </button>
             <div class="hero-social-group">
               <a href="https://github.com/ygortg" target="_blank" rel="noopener noreferrer" class="icon-btn social-btn" aria-label="GitHub de Ygor Torres" title="GitHub">
                 <i class="fab fa-github" aria-hidden="true"></i>
@@ -156,7 +172,7 @@
           <!-- Micro métricas rápidas no rodapé do Hero -->
           <div class="hero-metrics">
             <div class="mini-metric">
-              <span class="mini-metric-value mono">+4 Anos</span>
+              <span class="mini-metric-value mono">+3 Anos</span>
               <span class="mini-metric-label">Código &amp; Estudo</span>
             </div>
             <div class="mini-metric-divider" aria-hidden="true"></div>
@@ -166,8 +182,8 @@
             </div>
             <div class="mini-metric-divider" aria-hidden="true"></div>
             <div class="mini-metric">
-              <span class="mini-metric-value mono">PT • EN • 中文</span>
-              <span class="mini-metric-label">Visão Global</span>
+              <span class="mini-metric-value mono">EN C1 • ES • 中文</span>
+              <span class="mini-metric-label">Certificado EF SET</span>
             </div>
           </div>
         </div>
@@ -463,11 +479,14 @@
               <button type="button" class="lang-pill active" data-greeting="Olá! Vamos criar algo incrível 👋">
                 <strong>PT-BR</strong> <span>Nativo</span>
               </button>
-              <button type="button" class="lang-pill" data-greeting="Hello! Let's build together 🚀">
-                <strong>EN</strong> <span>Comunicação</span>
+              <button type="button" class="lang-pill" data-greeting="Hello! C1 Certified (EF SET) 🚀">
+                <strong>EN • C1</strong> <span>Avançado (EF SET)</span>
+              </button>
+              <button type="button" class="lang-pill" data-greeting="¡Hola! Construyamos juntos ⚡">
+                <strong>ES</strong> <span>Básico</span>
               </button>
               <button type="button" class="lang-pill" data-greeting="你好 (Nǐ hǎo)! 学习中文中 ✨">
-                <strong>中文</strong> <span>Mandarim (Estudo)</span>
+                <strong>中文</strong> <span>Mandarim (Básico)</span>
               </button>
             </div>
           </article>
@@ -567,6 +586,32 @@
               </div>
 
               <div class="direct-links">
+                <!-- Download Rápido de Currículos (PDF) -->
+                <div class="resume-quick-box">
+                  <div class="resume-quick-header">
+                    <span class="direct-label mono"><i class="fas fa-file-pdf" aria-hidden="true"></i> CURRÍCULOS EM PDF</span>
+                    <button type="button" class="resume-compare-link open-resume-trigger">Comparar versões</button>
+                  </div>
+                  <div class="resume-quick-actions">
+                    <a
+                      href="assets/curriculos/Ygor_Torres_Curriculo_FullStack.pdf"
+                      download="Ygor_Torres_Curriculo_FullStack.pdf"
+                      class="btn-chip cv-download-link"
+                      data-cv-label="Full-Stack"
+                    >
+                      <i class="fas fa-download" aria-hidden="true"></i> CV Full-Stack
+                    </a>
+                    <a
+                      href="assets/curriculos/Ygor_Torres_Curriculo_Analista_Dados.pdf"
+                      download="Ygor_Torres_Curriculo_Analista_Dados.pdf"
+                      class="btn-chip secondary cv-download-link"
+                      data-cv-label="Analista de Dados"
+                    >
+                      <i class="fas fa-download" aria-hidden="true"></i> CV Dados
+                    </a>
+                  </div>
+                </div>
+
                 <div class="direct-link-card">
                   <div class="direct-link-meta">
                     <i class="fas fa-envelope" aria-hidden="true"></i>
@@ -701,6 +746,35 @@
       </button>
       <div id="projectModalContent">
         <!-- Preenchido dinamicamente por js/main.js -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ======================================================================
+       MODAL DE CURRÍCULOS (<dialog>) — Seleção Full-Stack vs. Analista de Dados
+       ====================================================================== -->
+  <dialog class="modal-dialog resume-modal" id="resumeModal" aria-labelledby="resumeModalTitle">
+    <div class="modal-surface resume-modal-surface">
+      <button type="button" class="modal-close" id="closeResumeModal" aria-label="Fechar central de currículos">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+
+      <div class="resume-modal-header">
+        <span class="section-tag mono">// CENTRAL DE CURRÍCULOS (PDF)</span>
+        <h3 id="resumeModalTitle" class="resume-modal-title">Escolha a versão ideal para a sua vaga</h3>
+        <p class="resume-modal-desc">
+          Como atuo na interseção entre <strong>Engenharia Full-Stack</strong> e <strong>Análise de Dados</strong>,
+          disponibilizo duas versões focadas do meu currículo para facilitar a avaliação técnica.
+        </p>
+      </div>
+
+      <div class="resume-cards-grid" id="resumeCardsGrid">
+        <!-- Renderizado dinamicamente a partir de PORTFOLIO_DATA.resumes em js/main.js -->
+      </div>
+
+      <div class="resume-modal-footer mono">
+        <span><i class="fas fa-circle-check" aria-hidden="true"></i> Formato PDF • Otimizado para sistemas ATS</span>
+        <span><i class="fas fa-language" aria-hidden="true"></i> Inglês C1 Certificado (EF SET)</span>
       </div>
     </div>
   </dialog>
